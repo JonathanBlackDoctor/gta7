@@ -1,4 +1,6 @@
 body{font-family:"Malgun Gothic",system-ui,sans-serif}
+.actions,.actionRow,.winter-play{pointer-events:none}
+.actions button,#emotes{pointer-events:auto}
 .winter-peer{position:absolute;pointer-events:none;transform:translate(-50%,-100%);border-radius:12px;background:#153d33;color:#fffae8;padding:3px 8px;font-size:13px}
 #onlineState{font-size:13px;color:#345346}#callLift{order:-1}
 #liftRide:not([hidden]){position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:8px 16px;border-radius:20px;background:#193c33;color:white;pointer-events:none}
@@ -111,12 +113,38 @@ button.winter-card-label[data-design="4"]{padding-bottom:1.9rem}
 .winter-card-dialog p[data-design="4"]{padding-bottom:4.1rem}
 .winter-card-dialog footer{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .winter-card-dialog [hidden]{display:none}
-.bar #respawn{flex:none;min-height:26px;line-height:1;padding:4px 7px;font-size:12px;border-radius:7px}
 .wardrobe-pager:not([hidden]){display:flex;justify-content:flex-end;gap:7px;margin-top:4px}
 .wardrobe-pager button{padding:3px 7px}
 
-.actions,.actionRow,.winter-play{pointer-events:none}
-.actions button,#emotes{pointer-events:auto}
+.bar #openWalkGuide {
+  min-height:44px; flex:none; display:inline-flex; align-items:center; gap:6px;
+  padding:4px 10px; border:1px solid #d9c9b6; border-radius:14px;
+  color:#234b40; background:#fff7e9; font-size:13px; font-weight:700;
+}
+#openWalkGuide span {color:#a64047;font-size:18px}
+#walkGuide {
+  width:min(410px,calc(100vw - 24px)); padding:clamp(18px,4vw,28px);
+  color:#28463b; background:#fffaed; border:1px solid #deccaf; border-radius:20px;
+  box-shadow:inset 0 4px #ad4849,0 14px 60px #163a304d; word-break:keep-all;
+}
+#walkGuide::backdrop {background:#14352f85}
+#walkGuide header {justify-content:flex-start;gap:12px;padding-bottom:12px;border-bottom:1px dashed #d6c9b4}
+#walkGuide h2 {font-size:clamp(18px,4.5vw,23px);letter-spacing:-.05em}
+.guide-stamp {display:grid;place-items:center;width:44px;height:48px;background:#e5efe6;border:2px dotted #95ac99;border-radius:5px;font-size:27px;transform:rotate(-5deg)}
+#walkGuide dl {margin:16px 0}
+#walkGuide dt,#walkGuide aside strong {font-size:15px;font-weight:750}
+#walkGuide dt:not(:first-child) {margin-top:12px}
+#walkGuide dd,#walkGuide aside p {margin:2px 0 0;font-size:14px;line-height:1.55}
+#walkGuide aside {background:#f2eddd;border-radius:12px;padding:10px 14px}
+#walkGuide form {margin-top:14px;text-align:right}
+#walkGuide form button {min-height:44px;padding-inline:22px;border:0;border-radius:22px;background:#295344;color:#fffaf0}
+#walkGuide .guide-touch,body:not(.guide-together) .guide-social {display:none}
+@media (pointer:coarse) {#walkGuide .guide-keys {display:none} #walkGuide .guide-touch {display:inline}}
+@media (prefers-reduced-motion:no-preference) {
+  #walkGuide[open] {animation:guide-arrive .2s ease-out}
+  @keyframes guide-arrive {from {opacity:0;transform:translateY(9px)}}
+}
+
 .layout-bounds { position:absolute; inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); pointer-events:none; visibility:hidden }
 #studio .layout-bounds { top:max(64px,calc(env(safe-area-inset-top) + 60px)) }
 [data-touch-layout] { min-width:0; margin:12px 0; padding:10px 12px; border:1px solid #91a79c; border-radius:9px }
