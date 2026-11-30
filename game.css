@@ -114,3 +114,21 @@ button.winter-card-label[data-design="4"]{padding-bottom:1.9rem}
 .bar #respawn{flex:none;min-height:26px;line-height:1;padding:4px 7px;font-size:12px;border-radius:7px}
 .wardrobe-pager:not([hidden]){display:flex;justify-content:flex-end;gap:7px;margin-top:4px}
 .wardrobe-pager button{padding:3px 7px}
+
+.actions,.actionRow,.winter-play{pointer-events:none}
+.actions button,#emotes{pointer-events:auto}
+.layout-bounds { position:absolute; inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); pointer-events:none; visibility:hidden }
+#studio .layout-bounds { top:max(64px,calc(env(safe-area-inset-top) + 60px)) }
+[data-touch-layout] { min-width:0; margin:12px 0; padding:10px 12px; border:1px solid #91a79c; border-radius:9px }
+[data-touch-layout] legend { font-weight:700 }
+[data-touch-layout] .layout-row, [data-touch-layout] .layout-row label { display:flex; align-items:center; flex-wrap:wrap; gap:6px }
+[data-touch-layout] .layout-row { justify-content:space-between }
+[data-touch-layout] select, [data-touch-layout] button { font:inherit; color:inherit; padding:5px 8px; background:#fffdf5; border:1px solid #a4b6aa; border-radius:6px }
+[data-touch-layout] input[type=range] { width:90px; margin:0; padding:0; accent-color:#28634f }
+[data-touch-layout] output { min-width:4ch; font-variant-numeric:tabular-nums }
+[data-touch-layout] p { margin:8px 0; font-size:13px }
+.layout-board { position:relative; width:100%; margin:8px auto; overflow:hidden; touch-action:none; user-select:none; border-radius:6px; background-color:#263f36; background-image:linear-gradient(#ffffff13 1px,transparent 1px),linear-gradient(90deg,#ffffff13 1px,transparent 1px); background-size:10% 10%; cursor:crosshair }
+.layout-board:focus-visible { outline:3px solid #b87528 }
+.layout-mark { position:absolute; border-radius:3px; background:#a4b8ad; cursor:grab }
+.layout-mark:is([data-control=pad],[data-control=stick],[data-control=jump],[data-control=fire]) { border-radius:50% }
+.layout-mark.selected { z-index:1; background:#ffda75; outline:1px solid white }
