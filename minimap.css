@@ -1,0 +1,122 @@
+.winter-map-button {
+  position: absolute;
+  z-index: 3;
+  top: var(--winter-map-top, max(12px, env(safe-area-inset-top)));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 12px 12px;
+  color: #fffbea;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.winter-map-button:hover { background: transparent; }
+.winter-map-dock {
+  position: absolute; z-index: 3;
+  top: var(--winter-map-top, max(12px, env(safe-area-inset-top)));
+  left: max(12px, env(safe-area-inset-left));
+  display: grid; justify-items: start; gap: 5px;
+}
+.winter-map-dock .winter-map-button { position: static; justify-self: center; }
+.winter-chat-toggle {
+  min-height: 44px; min-width: 72px; padding: 4px 10px;
+  border: 1px solid #ffffff38; border-radius: 12px;
+  background: #263132ed; color: #fff; font: 600 13px/1.3 system-ui, sans-serif;
+}
+.winter-chat-toggle:hover, #winter-chat button:hover { background: #455052; }
+.winter-chat-toggle[data-unread]::after {
+  content: ''; display: inline-block; width: 7px; height: 7px;
+  margin-inline-start: 5px; vertical-align: middle; border-radius: 50%; background: #a8e4c5;
+}
+#winter-chat {
+  position: fixed; inset: auto; margin: 0; padding: 10px 12px; width: min(320px, calc(100vw - 24px));
+  overflow: hidden; border: 1px solid #ffffff32; border-radius: 14px;
+  background: #242b2ef5; color: #f3f5f4; box-shadow: 0 5px 20px #1115;
+}
+#winter-chat[open] { display: flex; flex-direction: column; gap: 6px; }
+#winter-chat::backdrop { background: transparent; }
+#winter-chat header { margin: 0; }
+#winter-chat h2 { font: 650 15px/1.4 system-ui, sans-serif; }
+#winter-chat button { min-height: 44px; color: inherit; background: #394346; border: 0; }
+#winter-chat header button { width: 44px; padding: 0; font-size: 20px; background: transparent; }
+#winter-chat .chat-history {
+  flex: 0 1 135px; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  overflow-wrap: anywhere; font-size: 14px; line-height: 1.5;
+}
+.chat-history p + p { margin-top: 5px; }
+.chat-history strong { color: #b7dfce; }
+#winter-chat .chat-status { font-size: 13px; color: #eacfa4; }
+.chat-status:empty { display: none; }
+.chat-compose { display: flex; gap: 6px; }
+#winter-chat input { flex: 1; min-width: 0; font-size: 16px; color: #172427; background: #f7f8f7; }
+.winter-map-button canvas {
+  display: block;
+  width: clamp(68px, 12vmin, 104px);
+  aspect-ratio: 1;
+  border: 2px solid #dacba5;
+  border-radius: 50%;
+  background: #123e39;
+  box-shadow: 0 3px 13px #122d3680;
+}
+.winter-map-button span {
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #123c37f5;
+  color: #fffbea;
+  font: 650 13px/1.35 system-ui, sans-serif;
+}
+.winter-map-button:focus-visible, .winter-map-dialog button:focus-visible {
+  outline: 3px solid #f6cf63;
+  outline-offset: 3px;
+}
+.winter-map-dialog {
+  position: fixed;
+  z-index: 20;
+  box-sizing: border-box;
+  width: min(92vw, 600px);
+  max-width: none;
+  max-height: 90dvh;
+  margin: auto;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid #82978b;
+  border-radius: 16px;
+  background: #fffdf4;
+  color: #193b35;
+  box-shadow: 0 12px 65px #0b302e55;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+.winter-map-dialog::backdrop { background: #0f2926b3; }
+.winter-map-dialog header, .winter-map-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.winter-map-dialog header { justify-content: space-between; margin: 0 0 10px; padding: 0; }
+.winter-map-dialog h2 { margin: 0; font-size: 1.2rem; }
+.winter-map-controls { display: flex; gap: 4px; }
+.winter-map-controls button { min-width: 44px; }
+.winter-map-controls button:disabled { opacity: .5; cursor: default; }
+.winter-map-dialog canvas.zoomed { touch-action: none; cursor: grab; }
+.winter-map-dialog canvas.zoomed:active { cursor: grabbing; }
+.winter-map-dialog button {
+  min-height: 44px; padding: 6px 14px; border: 1px solid #9cafa0; border-radius: 8px;
+  color: #183d36; background: #fffdf5; cursor: pointer; font: inherit;
+}
+.winter-map-dialog canvas {
+  display: block; width: 100%; height: clamp(130px, 56dvh, 440px);
+  border-radius: 8px; background: #163d39;
+}
+.winter-map-legend { margin: 9px 0 0; gap: 10px 16px; flex-wrap: wrap; font-size: .86rem; }
+.winter-map-legend span { display: inline-flex; gap: 5px; align-items: center; }
+.winter-map-legend b { color: #1c5447; font-size: 1rem; }
+.winter-map-button[hidden], .winter-map-legend [hidden] { display: none !important; }
+@media (max-height: 440px) {
+  .winter-map-dialog { padding: 8px; }
+  .winter-map-dialog canvas { height: 48dvh; }
+}
