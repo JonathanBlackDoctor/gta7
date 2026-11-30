@@ -30,6 +30,11 @@ export async function send(mode,message) {
     if(direct.ready)return direct.send(message);
     direct.connect(signal=>post(mode,signal));
   }
+  if(mode==='social'&&message.type==='join'){
+    const decorationKey=localStorage.getItem('winter.decorationKey')||token();
+    localStorage.setItem('winter.decorationKey',decorationKey);
+    message={...message,decorationKey};
+  }
   const data=await post(mode,message);
   if(message.type==='join' && data.live) {
     if(liveMode && liveMode!==mode)direct.close();
