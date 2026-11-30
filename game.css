@@ -145,6 +145,13 @@ button.winter-card-label[data-design="4"]{padding-bottom:1.9rem}
   @keyframes guide-arrive {from {opacity:0;transform:translateY(9px)}}
 }
 
+.bar #snowScore {
+  flex:none; white-space:nowrap; font-size:12px; font-weight:600;
+  font-variant-numeric:tabular-nums; color:#31564c; background:#eef5ef;
+  border-radius:12px; padding:3px 8px;
+}
+@media(max-width:900px){body.campus .bar:has(#snowScore:not([hidden])){flex-wrap:wrap}}
+
 .layout-bounds { position:absolute; inset:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left)); pointer-events:none; visibility:hidden }
 #studio .layout-bounds { top:max(64px,calc(env(safe-area-inset-top) + 60px)) }
 [data-touch-layout] { min-width:0; margin:12px 0; padding:10px 12px; border:1px solid #91a79c; border-radius:9px }
