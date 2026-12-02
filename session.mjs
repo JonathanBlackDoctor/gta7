@@ -42,8 +42,11 @@ export async function send(mode,message) {
   }
   return data;
 }
-export function leave(mode) {
+export function resetTransport() {
   direct.close();liveMode=null;
+}
+export function leave(mode) {
+  resetTransport();
   void fetch(url('/api/winter/play'),{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,
     body:JSON.stringify({type:'leave',mode,token:token()})}).catch(()=>{});
 }
